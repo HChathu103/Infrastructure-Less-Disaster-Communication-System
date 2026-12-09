@@ -136,7 +136,7 @@ Because full 3.5 GHz hybrid beamforming arrays, active 6G RIS metasurfaces, and 
   +--------------------------------------+
 ```
 ## PROPOSED VS. IMPLEMENTED SYSTEM COMPARISON
-
+```
 Aspect                | Proposed 5G / 6G Architecture            | Implemented Hardware Prototype
 ----------------------+------------------------------------------+-------------------------------------------------------
 Frequency & PHY       | 3.5 GHz Sub-6 GHz Hybrid Beamforming     | 433.4 MHz HC-12 (Narrowband GFSK, 9600 bps UART)
@@ -151,13 +151,13 @@ Practical Data Rate   | High-capacity sidelink / beamforming     | ~960 B/s raw 
                       | link                                     | framing & pacing)
 Purpose               | Conceptual disaster-response network     | Low-cost functional demonstration & empirical
                       | architecture                             | latency/loss/throughput measurement
-
+```
 
 ## REPOSITORY STRUCTURE
 
 Adjust filenames to match how you organize your files in the repository:
 
-.
+```
 ├── README.md
 ├── firmware/
 │   └── Node_1/
@@ -167,7 +167,7 @@ Adjust filenames to match how you organize your files in the repository:
 ├── telemetry/
 │   └── Moniter.py          # Standalone Python telemetry parser & analyzer
 └── Images
-   
+   ```
 ## HARDWARE SETUP & WIRING
 
 ESP32 to HC-12 Connections:
