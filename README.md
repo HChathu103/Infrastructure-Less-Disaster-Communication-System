@@ -144,9 +144,10 @@ Because full 3.5 GHz hybrid beamforming arrays, active 6G RIS metasurfaces, and 
 | **Payload Types** | Text messages and voice clips | Text (`TXT`), chunked base64 audio (`AUD`), video/file preview + metadata (`VID_META`), `PING`/`PONG` |
 | **Practical Data Rate** | High-capacity sidelink / beamforming link | ~960 B/s raw UART ceiling (~700–960 B/s practical with framing & pacing) |
 | **Purpose** | Conceptual disaster-response network architecture | Low-cost functional demonstration & empirical latency/loss/throughput measurement |
-## REPOSITORY STRUCTURE
 
-├── README.md
+## REPOSITORY STRUCTURE
+```
+|── README.md
 ├── firmware/
 │   ├── Node_1/
 │   │   └── Node_1.ino         # Node 1 Arduino code with UI
@@ -155,7 +156,7 @@ Because full 3.5 GHz hybrid beamforming arrays, active 6G RIS metasurfaces, and 
 ├── telemetry/
 │   └── Moniter.py             # Standalone Python telemetry parser & analyzer
 └── Images/
-
+```
 ## HARDWARE SETUP & WIRING
 
 ESP32 to HC-12 Connections:
