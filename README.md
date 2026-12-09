@@ -210,15 +210,3 @@ When Monitor.py processes TELEMETRY|TX|... and TELEMETRY|RX|... events from the 
 - Bandwidth Constraints for Media: At 9600 bps UART (~960 B/s raw ceiling), short text packets transfer quickly, voice clips must be kept brief and split into chunks, and video files are sent as local previews with airtime estimates and metadata packets rather than full raw video streams.
 - Plain HTTP Browser Microphone Restrictions: Browsers may block navigator.mediaDevices.getUserMedia over non-HTTPS origins (http://192.168.4.1) unless configured for local testing.
 
-```mermaid
-flowchart LR
-    A["Disaster Field Node A<br/>(Text / Voice Clips)"] --> B["5G NR-Sidelink<br/>(PC5 D2D Link)"]
-    B --> C["3.5 GHz Hybrid Beamforming TX<br/>(Non-Linear Dipole Array + LMS Phase Ctrl<br/>+10 to +32 dBi)"]
-
-    C -- "Directional Beam<br/>(LoS Blocked)" --> D["Ridge / Building<br/>(LoS Obstacle)"]
-    C -- "Incident Beam" --> E["6G RIS Metasurface<br/>(Elevated Reflector<br/>Dynamic Phase Shift)"]
-    E -- "Reflected Beam<br/>(V-LoS Path)" --> F["Directional Receiver"]
-
-    F --> G["5G NR-Sidelink<br/>(PC5 D2D Link)"]
-    G --> H["Disaster Field Node B<br/>(Text / Voice Clips)"]
-```
