@@ -136,23 +136,14 @@ Because full 3.5 GHz hybrid beamforming arrays, active 6G RIS metasurfaces, and 
   +--------------------------------------+
 ```
 ## PROPOSED VS. IMPLEMENTED SYSTEM COMPARISON
-```
-Aspect                | Proposed 5G / 6G Architecture            | Implemented Hardware Prototype
-----------------------+------------------------------------------+-------------------------------------------------------
-Frequency & PHY       | 3.5 GHz Sub-6 GHz Hybrid Beamforming     | 433.4 MHz HC-12 (Narrowband GFSK, 9600 bps UART)
-                      | + 6G RIS                                 |
-Antenna / Propagation | Non-linear dipole array (+10 to +32 dBi),| Whip/spring antenna on HC-12; half-duplex point-to-
-                      | LMS phase control, RIS V-LoS reflection   | point / multi-node RF
-Link / Network Model  | 5G NR-Sidelink (PC5) direct D2D without  | ESP32 soft-AP Web UI + TO:/FROM:/TYPE:/TAG:/DATA: RF
-                      | towers/core                              | framing
-Payload Types         | Text messages and voice clips            | Text (TXT), chunked base64 audio (AUD), video/file
-                      |                                          | preview + metadata (VID_META), PING/PONG
-Practical Data Rate   | High-capacity sidelink / beamforming     | ~960 B/s raw UART ceiling (~700-960 B/s practical with
-                      | link                                     | framing & pacing)
-Purpose               | Conceptual disaster-response network     | Low-cost functional demonstration & empirical
-                      | architecture                             | latency/loss/throughput measurement
-```
-
+| Aspect | Proposed 5G / 6G Architecture | Implemented Hardware Prototype |
+| :--- | :--- | :--- |
+| **Frequency & PHY** | 3.5 GHz Sub-6 GHz Hybrid Beamforming + 6G RIS | 433.4 MHz HC-12 (Narrowband GFSK, 9600 bps UART) |
+| **Antenna / Propagation** | Non-linear dipole array (+10 to +32 dBi), LMS phase control, RIS V-LoS reflection | Whip/spring antenna on HC-12; half-duplex point-to-point / multi-node RF |
+| **Link / Network Model** | 5G NR-Sidelink (PC5) direct D2D without towers/core | ESP32 soft-AP Web UI + `TO:/FROM:/TYPE:/TAG:/DATA:` framing |
+| **Payload Types** | Text messages and voice clips | Text (`TXT`), chunked base64 audio (`AUD`), video/file preview + metadata (`VID_META`), `PING`/`PONG` |
+| **Practical Data Rate** | High-capacity sidelink / beamforming link | ~960 B/s raw UART ceiling (~700–960 B/s practical with framing & pacing) |
+| **Purpose** | Conceptual disaster-response network architecture | Low-cost functional demonstration & empirical latency/loss/throughput measurement |
 ## REPOSITORY STRUCTURE
 
 Adjust filenames to match how you organize your files in the repository:
