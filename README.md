@@ -146,19 +146,16 @@ Because full 3.5 GHz hybrid beamforming arrays, active 6G RIS metasurfaces, and 
 | **Purpose** | Conceptual disaster-response network architecture | Low-cost functional demonstration & empirical latency/loss/throughput measurement |
 ## REPOSITORY STRUCTURE
 
-Adjust filenames to match how you organize your files in the repository:
-
-```
 ├── README.md
 ├── firmware/
-│   └── Node_1/
-│   |   └── Node_1.ino      # Node 1 Arduino code with UI 
-    └── Node_2/
-│       └── Node_2.ino      # Node 2 Arduino code with UI 
+│   ├── Node_1/
+│   │   └── Node_1.ino         # Node 1 Arduino code with UI
+│   └── Node_2/
+│       └── Node_2.ino         # Node 2 Arduino code with UI
 ├── telemetry/
-│   └── Moniter.py          # Standalone Python telemetry parser & analyzer
-└── Images
-   ```
+│   └── Moniter.py             # Standalone Python telemetry parser & analyzer
+└── Images/
+
 ## HARDWARE SETUP & WIRING
 
 ESP32 to HC-12 Connections:
