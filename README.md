@@ -211,15 +211,24 @@ When Monitor.py processes TELEMETRY|TX|... and TELEMETRY|RX|... events from the 
 - Bandwidth Constraints for Media: At 9600 bps UART (~960 B/s raw ceiling), short text packets transfer quickly, voice clips must be kept brief and split into chunks, and video files are sent as local previews with airtime estimates and metadata packets rather than full raw video streams.
 - Plain HTTP Browser Microphone Restrictions: Browsers may block navigator.mediaDevices.getUserMedia over non-HTTPS origins (http://192.168.4.1) unless configured for local testing.
 
-<<<<<<< HEAD
-
 ## LIVE DASHBOARD
 
 The `telemetry/livedashboard.py` local web dashboard reads hardware serial events from `telemetry/prototypedata.csv` and simulated 5G/6G results from `telemetry/5g6g_performance_log.csv`.
+
+### Open the dashboard on another device on the same network
+
+1. Connect the computer running the dashboard and the other device (phone, tablet, or computer) to the same Wi-Fi network or LAN.
+2. From the repository root on the computer, start the dashboard:
+   ```powershell
+   py telemetry\livedashboard.py
+   ```
+   If `py` is not available, use `python telemetry\livedashboard.py`.
+3. On the dashboard computer, run `ipconfig` and note its **IPv4 Address** for the Wi-Fi or Ethernet adapter connected to that network (for example, `192.168.1.25`).
+4. On the other device, open `http://192.168.1.25:8000`, replacing the example IP with the computer's IPv4 address. Do not use `0.0.0.0` in the browser.
+
+The dashboard server listens on port `8000` on the computer's network interfaces. If Windows Firewall prompts you, allow Python on **Private networks**. If the page cannot be reached, check that both devices are on the same network and that the firewall allows inbound TCP traffic on port `8000` for the Private profile. Keep the computer awake and the dashboard process running while viewing it. This exposes the dashboard to devices on the local network; do not create a public port-forward to the internet.
 
 - TX and RX packet totals count serial rows marked `TX` or `RX` independently of the direction label. Packet matching and delivery metrics still require a recognized node-to-node direction.
 - Non-finite numeric values in telemetry CSV files are treated as zero so they do not prevent dashboard data from loading.
 - If the dashboard API encounters an error, the page displays the error instead of failing while reading unavailable metrics.
 - The dashboard no longer displays the connection/CSV status labels, the readings interpretation note, or the footer.
-=======
->>>>>>> cf9823aa83509d1d00b6a6dd077490061ea5fd1b
