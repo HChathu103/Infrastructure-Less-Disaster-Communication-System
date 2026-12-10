@@ -1,6 +1,6 @@
 # Infrastructure-Less Disaster Communication System: 5G/6G Conceptual Architecture & ESP32 Hardware Prototype
 
-A two-part project combining a **proposed 5G/6G disaster-resilient communication architecture** (3.5 GHz hybrid beamforming, 6G RIS metasurface Virtual Line-of-Sight, and 5G NR-Sidelink PC5 D2D) with a **practical ESP32 + HC-12 (433.4 MHz) hardware demonstration prototype** and a **separate Python telemetry analyzer** (`measure_hc12.py`) for measuring link characteristics such as Round-Trip Time (RTT), jitter, packet loss, and effective throughput.
+A two-part project combining a **proposed 5G/6G disaster-resilient communication architecture** (3.5 GHz hybrid beamforming, 6G RIS metasurface Virtual Line-of-Sight, and 5G NR-Sidelink PC5 D2D) with a **practical ESP32 + HC-12 (433.4 MHz) hardware demonstration prototype** and **Python telemetry tools** ([`telemetry/Monitor.py`](telemetry/Monitor.py), [`telemetry/proposedsystem.py`](telemetry/proposedsystem.py), and [`telemetry/livedashboard.py`](telemetry/livedashboard.py)).
 
 ---
 
@@ -29,7 +29,7 @@ During natural disasters or emergencies, cellular base stations and backhaul/int
 
 This repository presents:
 1. **Proposed Solution (Conceptual):** A long-range, infrastructure-less disaster communication framework using **5G Digital & Geometrical Hybrid Beamforming** at **3.5 GHz (Sub-6 GHz)**, **6G Reconfigurable Intelligent Surfaces (RIS)** to bypass terrain/building blockages via **Virtual Line-of-Sight (V-LoS)**, and **5G NR-Sidelink (PC5)** for direct **Device-to-Device (D2D)** exchange of text messages and voice clips.
-2. **Implemented Prototype (Bench / Field Demonstration):** A low-cost **ESP32 + HC-12 (433.4 MHz, 9600 bps UART)** prototype with an **embedded HTTP Web UI** (`192.168.4.1`) supporting per-node conversation threads, text messages, chunked voice clips, and video/file metadata, paired with a **separate Python serial telemetry monitor** (`measure_hc12.py`) running in VS Code.
+2. **Implemented Prototype (Bench / Field Demonstration):** A low-cost **ESP32 + HC-12 (433.4 MHz, 9600 bps UART)** prototype with an **embedded HTTP Web UI** (`192.168.4.1`) supporting per-node conversation threads, text messages, chunked voice clips, and video/file metadata, paired with Python serial telemetry and comparison tools.
 
 ---
 
@@ -57,11 +57,11 @@ Conventional omnidirectional radios radiate energy equally in all directions, re
 Because full 3.5 GHz hybrid beamforming arrays, active 6G RIS metasurfaces, and 5G PC5 hardware are outside a standard bench-top build, an **ESP32 + HC-12 (433.4 MHz)** prototype demonstrates the **end-to-end messaging workflow and quantitative link telemetry** at low cost:
 
 - **Embedded Web UI & Wi-Fi AP:** Each ESP32 hosts a local Wi-Fi Access Point (`192.168.4.1`) serving a browser UI with a searchable node directory, separate per-node conversation threads, unread badges, text messaging, short chunked voice recording, and video/file preview with RF airtime estimation and metadata notifications.
-- **HC-12 RF Packet Layer:** Outgoing packets follow a structured ASCII frame (`TO:...|FROM:...|TYPE:...|TAG:...|DATA:...`) sent over `Serial1` (`9600 bps`) through HC-12 transceivers on **433.4 MHz** (GFSK). Because HC-12 operates on a single shared channel, the RF link is **half-duplex (bi-directional)**.
-- **Decoupled Telemetry & Measurement:** The ESP32 firmware emits structured `TELEMETRY|TX|...` and `TELEMETRY|RX|...` lines over USB `Serial` (`115200` baud). A **separate Python script (`measure_hc12.py`)** in VS Code reads these telemetry lines (and tracks `PING` / `PONG` tags) to compute **RTT, estimated one-way latency, jitter, packet loss %, delivery ratio %, and effective throughput**, exporting logs to CSV.
+- **HC-12 RF Packet Layer:** Outgoing packets follow the ASCII frame `TO:<node>|FROM:<node>|TYPE:<type>|DATA:<payload>` sent over `Serial1` (`9600 bps`) through HC-12 transceivers on **433.4 MHz** (GFSK). Because HC-12 operates on a single shared channel, the RF link is **half-duplex (bi-directional)**.
+- **Decoupled Telemetry & Measurement:** The ESP32 firmware emits `TX -> <packet>` and `RX <- <packet>` lines over USB `Serial` (`115200` baud). [`telemetry/Monitor.py`](telemetry/Monitor.py) reads two configured COM ports, matches exact packets in recognized node directions, and writes host-observed delay, packet delivery, throughput, and goodput data to [`telemetry/prototypedata.csv`](telemetry/prototypedata.csv).
 - **Tooling Separation:**
   - **Arduino IDE** is used to compile and flash firmware to the ESP32 boards.
-  - **VS Code** runs the standalone Python measurement script (`measure_hc12.py`) to collect telemetry and analyze communication characteristics.
+  - **VS Code** runs [`telemetry/Monitor.py`](telemetry/Monitor.py) to collect telemetry, [`telemetry/proposedsystem.py`](telemetry/proposedsystem.py) to generate the 5G/6G comparison model, and [`telemetry/livedashboard.py`](telemetry/livedashboard.py) to visualize both datasets.
 
 ---
 
@@ -108,7 +108,7 @@ Because full 3.5 GHz hybrid beamforming arrays, active 6G RIS metasurfaces, and 
 +-----------------------------------------------------------------------------+
 
   [Phone / Laptop Browser]                       [Phone / Laptop Browser]
-  [http://192.168.4.1](http://192.168.4.1) (AP)                        [http://192.168.4.1](http://192.168.4.1) (AP)
+  http://192.168.4.1 (AP)                       http://192.168.4.1 (AP)
            ^  |                                            ^  |
            |  | HTTP (/send, /messages)                    |  | HTTP
            v  |                                            v  |
@@ -126,36 +126,49 @@ Because full 3.5 GHz hybrid beamforming arrays, active 6G RIS metasurfaces, and 
   +--------------------+                         +--------------------+
        |
        | USB Serial (115200 baud)
-       | TELEMETRY|TX|... / TELEMETRY|RX|...
+       | TX -> packet / RX <- packet
        v
+  COM6 (Node 1) -------------------- COM8 (Node 2)
+                         |
+                         v
   +--------------------------------------+
-  | VS Code: measure_hc12.py (Python)    |
-  | - Matches PING/PONG tags -> RTT,     |
-  |   Est. One-Way Delay, Jitter         |
-  | - Tracks Packet Loss & Throughput    |
-  | - Exports CSV logs & summary stats   |
+  | telemetry/Monitor.py                  |
+  | - Matches exact TX/RX packet text     |
+  | - Writes prototypedata.csv            |
+  | - Reports delay, jitter, PDR, loss    |
   +--------------------------------------+
+                         |
+                         v
+  +--------------------------------------+      +---------------------------------+
+  | telemetry/proposedsystem.py           |      | telemetry/livedashboard.py      |
+  | - Reads prototypedata.csv             |      | - Reads both CSV data sources   |
+  | - Writes 5g6g_performance_log.csv     |      | - Serves comparison charts      |
+  +--------------------------------------+      +---------------------------------+
 ```
 ## PROPOSED VS. IMPLEMENTED SYSTEM COMPARISON
 | Aspect | Proposed 5G / 6G Architecture | Implemented Hardware Prototype |
 | :--- | :--- | :--- |
 | **Frequency & PHY** | 3.5 GHz Sub-6 GHz Hybrid Beamforming + 6G RIS | 433.4 MHz HC-12 (Narrowband GFSK, 9600 bps UART) |
 | **Antenna / Propagation** | Non-linear dipole array (+10 to +32 dBi), LMS phase control, RIS V-LoS reflection | Whip/spring antenna on HC-12; half-duplex point-to-point / multi-node RF |
-| **Link / Network Model** | 5G NR-Sidelink (PC5) direct D2D without towers/core | ESP32 soft-AP Web UI + `TO:/FROM:/TYPE:/TAG:/DATA:` framing |
-| **Payload Types** | Text messages and voice clips | Text (`TXT`), chunked base64 audio (`AUD`), video/file preview + metadata (`VID_META`), `PING`/`PONG` |
+| **Link / Network Model** | 5G NR-Sidelink (PC5) direct D2D without towers/core | ESP32 soft-AP Web UI + `TO:/FROM:/TYPE:/DATA:` framing |
+| **Payload Types** | Text messages and voice clips | Text (`TXT`), chunked base64 audio (`AUD`), and video/file metadata (`VID_META`) |
 | **Practical Data Rate** | High-capacity sidelink / beamforming link | ~960 B/s raw UART ceiling (~700–960 B/s practical with framing & pacing) |
 | **Purpose** | Conceptual disaster-response network architecture | Low-cost functional demonstration & empirical latency/loss/throughput measurement |
 
 ## REPOSITORY STRUCTURE
 ```
-|── README.md
+├── README.md
 ├── firmware/
 │   ├── Node_1/
 │   │   └── Node_1.ino         # Node 1 Arduino code with UI
 │   └── Node_2/
 │       └── Node_2.ino         # Node 2 Arduino code with UI
 ├── telemetry/
-│   └── Moniter.py             # Standalone Python telemetry parser & analyzer
+│   ├── Monitor.py              # Two-port HC-12 serial monitor
+│   ├── proposedsystem.py       # 5G/6G comparison simulation
+│   ├── livedashboard.py        # Local web dashboard
+│   ├── prototypedata.csv       # Hardware telemetry generated by Monitor.py
+│   └── 5g6g_performance_log.csv # 5G/6G simulation log
 └── Images/
 ```
 ## HARDWARE SETUP & WIRING
@@ -184,30 +197,43 @@ Set a unique node identity and Wi-Fi SSID per ESP32 board before flashing:
    - Join the ESP32 Wi-Fi AP (e.g. Mesh_Node01) and open http://192.168.4.1.
 
 3. Avoid COM Port Conflicts:
-   - Close or disconnect the Arduino IDE Serial Monitor before running Monitor.py on that COM port, as only one application can hold a serial port at a time.
+   - Close the Arduino IDE Serial Monitors before starting [`telemetry/Monitor.py`](telemetry/Monitor.py). Only one application can own each COM port.
 
-4. Run the Telemetry Analyzer in VS Code:
-   - Install pyserial:
-     pip install pyserial matplotlib 
-   - Run Monitor.py in the VS Code terminal pointing to the ESP32's USB COM port 
-   - Send test messages or PING packets (TYPE:PING with unique TAG), then press Ctrl + C to print the summary statistics and save the CSV file. (To log two nodes simultaneously, run a second measure_hc12.py instance on the second COM port writing to a separate CSV file.)
+4. Run the Telemetry Analyzer:
+   - Install the serial dependency:
+     ```powershell
+     py -m pip install pyserial
+     ```
+   - Edit `NODE1_PORT` and `NODE2_PORT` in [`telemetry/Monitor.py`](telemetry/Monitor.py) to match the two ESP32 USB COM ports (the defaults are `COM6` and `COM8`).
+   - From the repository root, run:
+     ```powershell
+     py telemetry\Monitor.py
+     ```
+   - Send text messages through the two Web UIs. Press Ctrl+C to stop the monitor and flush [`telemetry/prototypedata.csv`](telemetry/prototypedata.csv).
+
+5. Generate the proposed-system comparison:
+   - In a second terminal, run:
+     ```powershell
+     py telemetry\proposedsystem.py
+     ```
+   - It live-tails `prototypedata.csv` and creates [`telemetry/5g6g_performance_log.csv`](telemetry/5g6g_performance_log.csv).
 
 
 ## MEASURED COMMUNICATION CHARACTERISTICS
 
-When Monitor.py processes TELEMETRY|TX|... and TELEMETRY|RX|... events from the ESP32 over USB serial, it reports:
+When [`telemetry/Monitor.py`](telemetry/Monitor.py) processes `TX -> ...` and `RX <- ...` lines from the ESP32 over USB serial, it reports:
 
-- Round-Trip Time (RTT, ms): Time elapsed between a PING transmission (TX) and its matching PONG reception (RX) sharing the same TAG (min, average, and max).
-- Estimated One-Way Latency (ms): Approximated as RTT / 2 (assuming symmetric forward/return paths without shared clock synchronization).
-- Jitter (ms): Sample standard deviation of measured RTT values across packets.
-- Packet Loss % & Delivery Ratio %: Share of PING packets that do not receive a PONG within PING_TIMEOUT_S, versus successful round-trips.
-- Effective Throughput (B/s & kbps): Total observed bytes divided by the active observation window.
+- **Host-observed delay (ms):** Time between the host observing a matching TX and RX event for the same packet text and node direction.
+- **Delay variation / jitter (ms):** Mean absolute variation or the reported simulation measure, depending on the monitor section.
+- **Packet delivery ratio and loss:** The monitor counts matched TX/RX pairs divided by TX packets. The remainder is reported as unmatched TX traffic, not as a timeout-based round-trip packet loss measurement.
+- **Application throughput:** Received complete packet bytes per elapsed second.
+- **Application goodput:** Received `DATA` payload bytes per elapsed second.
 
 
 ## KEY ENGINEERING NOTES & LIMITATIONS
 
 - Half-Duplex RF Medium: HC-12 modules do not transmit and receive simultaneously on the same channel; concurrent transmissions can collide and increase packet loss or retries.
-- No Native RF RSSI/SNR in UART Telemetry: Standard HC-12 modules do not output RSSI or SNR values over UART, so link quality in this setup is evaluated empirically via RTT, jitter, packet loss, and throughput.
+- No Native RF RSSI/SNR in UART Telemetry: Standard HC-12 modules do not output RSSI or SNR values over UART, so link quality in this setup is evaluated empirically via host-observed delay, delay variation, packet delivery ratio, loss, throughput, and goodput.
 - Bandwidth Constraints for Media: At 9600 bps UART (~960 B/s raw ceiling), short text packets transfer quickly, voice clips must be kept brief and split into chunks, and video files are sent as local previews with airtime estimates and metadata packets rather than full raw video streams.
 - Plain HTTP Browser Microphone Restrictions: Browsers may block navigator.mediaDevices.getUserMedia over non-HTTPS origins (http://192.168.4.1) unless configured for local testing.
 
@@ -223,6 +249,7 @@ The `telemetry/livedashboard.py` local web dashboard reads hardware serial event
    py telemetry\livedashboard.py
    ```
    If `py` is not available, use `python telemetry\livedashboard.py`.
+   Start [`telemetry/Monitor.py`](telemetry/Monitor.py) and [`telemetry/proposedsystem.py`](telemetry/proposedsystem.py) first if live hardware and proposed-system readings are required.
 3. On the dashboard computer, run `ipconfig` and note its **IPv4 Address** for the Wi-Fi or Ethernet adapter connected to that network (for example, `192.168.1.25`).
 4. On the other device, open `http://192.168.1.25:8000`, replacing the example IP with the computer's IPv4 address. Do not use `0.0.0.0` in the browser.
 
@@ -231,4 +258,3 @@ The dashboard server listens on port `8000` on the computer's network interfaces
 - TX and RX packet totals count serial rows marked `TX` or `RX` independently of the direction label. Packet matching and delivery metrics still require a recognized node-to-node direction.
 - Non-finite numeric values in telemetry CSV files are treated as zero so they do not prevent dashboard data from loading.
 - If the dashboard API encounters an error, the page displays the error instead of failing while reading unavailable metrics.
-- The dashboard no longer displays the connection/CSV status labels, the readings interpretation note, or the footer.

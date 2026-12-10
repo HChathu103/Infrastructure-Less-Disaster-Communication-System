@@ -428,7 +428,7 @@ def main():
     print("       HC-12 HARDWARE vs PROPOSED 5G/6G LIVE DASHBOARD")
     print("=" * 66)
     print(f"Dashboard URL : http://{HOST}:{PORT}")
-    print("Keep Monitor.py and proposed_5g6g_monitor.py running.")
+    print("Keep Monitor.py and proposedsystem.py running.")
     print("Press CTRL+C to stop the dashboard server.")
     print("=" * 66 + "\\n")
     try:
