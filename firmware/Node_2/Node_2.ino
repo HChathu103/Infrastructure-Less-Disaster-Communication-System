@@ -212,7 +212,7 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
   <main class="center-stage">
     <div class="card">
       <div class="target-banner">
-        <div>Selected Target: <strong id="targetLabel" style="color:var(--accent)">NODE_02</strong></div>
+        <div>Selected Target: <strong id="targetLabel" style="color:var(--accent)">NODE_01</strong></div>
         <div style="font-size:0.78rem; color:var(--muted)">433.4 MHz • 9600 bps UART</div>
       </div>
 
@@ -275,7 +275,7 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
 
 <script>
   let myId = "NODE_01";
-  let selectedNode = "NODE_02";
+  let selectedNode = "NODE_01";
   let currentMode = "text";
   let lastSeenId = 0;
   let mediaRecorder = null;

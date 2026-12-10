@@ -1,0 +1,13 @@
+Timestamp,Direction,Event,Packet,Packet_Bytes,DATA,DATA_Bytes,Latency_ms
+2026-12-10 23:43:00,NODE2_TO_NODE1,TX,TO:NODE_01|FROM:NODE_02|TYPE:TXT|DATA:Hiii,42,Hiii,4,
+2026-12-10 23:43:00,NODE2_TO_NODE1,RX,TO:NODE_01|FROM:NODE_02|TYPE:TXT|DATA:Hiii,42,Hiii,4,75.64429999956701
+2026-12-10 23:43:23,NODE1_TO_NODE2,TX,TO:NODE_02|FROM:NODE_01|TYPE:TXT|DATA:Hiiiii,44,Hiiiii,6,
+2026-12-10 23:43:23,NODE1_TO_NODE2,RX,TO:NODE_02|FROM:NODE_01|TYPE:TXT|DATA:Hiiiii,44,Hiiiii,6,85.23239999976795
+2026-12-10 23:43:36,NODE1_TO_NODE2,TX,TO:NODE_02|FROM:NODE_01|TYPE:TXT|DATA:5hsfhsfhstywryergetyetyetyetyety,70,5hsfhsfhstywryergetyetyetyetyety,32,
+2026-12-10 23:43:36,NODE1_TO_NODE2,RX,TO:NODE_02|FROM:NODE_01|TYPE:TXT|DATA:5hsfhsfhstywryergetyetyetyetyety,70,5hsfhsfhstywryergetyetyetyetyety,32,111.04830000022048
+2026-12-10 23:43:45,NODE2_TO_NODE1,TX,TO:NODE_01|FROM:NODE_02|TYPE:TXT|DATA:Ggttftg,45,Ggttftg,7,
+2026-12-10 23:43:45,NODE2_TO_NODE1,RX,TO:NODE_01|FROM:NODE_02|TYPE:TXT|DATA:Ggttftg,45,Ggttftg,7,83.84950000026947
+2026-12-10 23:43:57,NODE1_TO_NODE2,TX,TO:NODE_02|FROM:NODE_01|TYPE:TXT|DATA:Eththsthetyetyetyethetyetyetyethrthrfhrtyrthrtjrghrthdgjrghrtjrgheturyjfgjfgjf,116,Eththsthetyetyetyethetyetyetyethrthrfhrtyrthrtjrghrthdgjrghrtjrgheturyjfgjfgjf,78,
+2026-12-10 23:43:58,NODE1_TO_NODE2,RX,TO:NODE_02|FROM:NODE_01|TYPE:TXT|DATA:Eththsthetyetyetyethetyetyetyethrthrfhrtyrthrtjrghrthdgjrghrtjrgheturyjfgjfgjf,116,Eththsthetyetyetyethetyetyetyethrthrfhrtyrthrtjrghrthdgjrghrtjrgheturyjfgjfgjf,78,165.44670000030237
+2026-12-10 23:44:17,NODE2_TO_NODE1,TX,TO:NODE_01|FROM:NODE_02|TYPE:TXT|DATA:Fdffg,43,Fdffg,5,
+2026-12-10 23:44:17,NODE2_TO_NODE1,RX,TO:NODE_01|FROM:NODE_02|TYPE:TXT|DATA:Fdffg,43,Fdffg,5,81.77999999998065

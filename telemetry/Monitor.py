@@ -5,6 +5,7 @@ import time
 import csv
 import re
 from collections import defaultdict, deque
+from pathlib import Path
 
 # ==========================================
 # CONFIGURATION
@@ -16,7 +17,7 @@ NODE2_PORT = "COM8"
 BAUD_RATE = 115200
 REPORT_INTERVAL = 2
 
-CSV_FILENAME = "communication_log.csv"
+CSV_FILENAME = Path(__file__).resolve().with_name("prototypedata.csv")
 
 # ==========================================
 # GLOBAL VARIABLES
