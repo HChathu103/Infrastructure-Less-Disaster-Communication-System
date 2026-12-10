@@ -18,6 +18,7 @@ A two-part project combining a **proposed 5G/6G disaster-resilient communication
 - [Workflow: Arduino IDE Flashing & VS Code Python Monitoring](#workflow-arduino-ide-flashing--vs-code-python-monitoring)
 - [Measured Communication Characteristics](#measured-communication-characteristics)
 - [Key Engineering Notes & Limitations](#key-engineering-notes--limitations)
+- [Live Dashboard](#live-dashboard)
 
 
 ---
@@ -209,3 +210,13 @@ When Monitor.py processes TELEMETRY|TX|... and TELEMETRY|RX|... events from the 
 - No Native RF RSSI/SNR in UART Telemetry: Standard HC-12 modules do not output RSSI or SNR values over UART, so link quality in this setup is evaluated empirically via RTT, jitter, packet loss, and throughput.
 - Bandwidth Constraints for Media: At 9600 bps UART (~960 B/s raw ceiling), short text packets transfer quickly, voice clips must be kept brief and split into chunks, and video files are sent as local previews with airtime estimates and metadata packets rather than full raw video streams.
 - Plain HTTP Browser Microphone Restrictions: Browsers may block navigator.mediaDevices.getUserMedia over non-HTTPS origins (http://192.168.4.1) unless configured for local testing.
+
+
+## LIVE DASHBOARD
+
+The `telemetry/livedashboard.py` local web dashboard reads hardware serial events from `telemetry/prototypedata.csv` and simulated 5G/6G results from `telemetry/5g6g_performance_log.csv`.
+
+- TX and RX packet totals count serial rows marked `TX` or `RX` independently of the direction label. Packet matching and delivery metrics still require a recognized node-to-node direction.
+- Non-finite numeric values in telemetry CSV files are treated as zero so they do not prevent dashboard data from loading.
+- If the dashboard API encounters an error, the page displays the error instead of failing while reading unavailable metrics.
+- The dashboard no longer displays the connection/CSV status labels, the readings interpretation note, or the footer.
