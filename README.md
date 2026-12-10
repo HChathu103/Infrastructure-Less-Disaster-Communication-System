@@ -211,6 +211,7 @@ When Monitor.py processes TELEMETRY|TX|... and TELEMETRY|RX|... events from the 
 - Bandwidth Constraints for Media: At 9600 bps UART (~960 B/s raw ceiling), short text packets transfer quickly, voice clips must be kept brief and split into chunks, and video files are sent as local previews with airtime estimates and metadata packets rather than full raw video streams.
 - Plain HTTP Browser Microphone Restrictions: Browsers may block navigator.mediaDevices.getUserMedia over non-HTTPS origins (http://192.168.4.1) unless configured for local testing.
 
+<<<<<<< HEAD
 
 ## LIVE DASHBOARD
 
@@ -220,3 +221,5 @@ The `telemetry/livedashboard.py` local web dashboard reads hardware serial event
 - Non-finite numeric values in telemetry CSV files are treated as zero so they do not prevent dashboard data from loading.
 - If the dashboard API encounters an error, the page displays the error instead of failing while reading unavailable metrics.
 - The dashboard no longer displays the connection/CSV status labels, the readings interpretation note, or the footer.
+=======
+>>>>>>> cf9823aa83509d1d00b6a6dd077490061ea5fd1b
