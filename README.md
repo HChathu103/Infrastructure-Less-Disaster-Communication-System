@@ -1,6 +1,6 @@
 # Infrastructure-Less Disaster Communication System: 5G/6G Conceptual Architecture & ESP32 Hardware Prototype
 
-A two-part project combining a **proposed 5G/6G disaster-resilient communication architecture** (3.5 GHz hybrid beamforming, 6G RIS metasurface Virtual Line-of-Sight, and 5G NR-Sidelink PC5 D2D) with a **practical ESP32 + HC-12 (433.4 MHz) hardware demonstration prototype** and **Python telemetry tools** ([`telemetry/Monitor.py`](telemetry/Monitor.py), [`telemetry/proposedsystem.py`](telemetry/proposedsystem.py), and [`telemetry/livedashboard.py`](telemetry/livedashboard.py)).
+A two-part project combining a **proposed 5G/6G disaster-resilient communication architecture** (3.5 GHz hybrid beamforming, 6G RIS metasurface Virtual Line-of-Sight, and 5G NR-Sidelink PC5 D2D) with a **practical ESP32 + HC-12 (433.4 MHz) hardware demonstration prototype** and a **separate Python telemetry analyzer** for measuring link characteristics such as Round-Trip Time (RTT), jitter, packet loss, and effective throughput.
 
 ---
 
